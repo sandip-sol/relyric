@@ -1,0 +1,10 @@
+{
+  "workspace": "workspace",
+  "sample_rate": 44100,
+  "max_bytes": 104857600,
+  "max_duration": 600,
+  "decode_timeout": 120,
+  "model_timeout": 1800,
+  "device": "cpu",
+  "threads": 2
+}

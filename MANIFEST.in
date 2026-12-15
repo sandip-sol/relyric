@@ -1,0 +1,9 @@
+include requirements.lock
+include requirements-models.lock
+include AGENTS.md ARCHITECTURE.md ROADMAP.md STATUS.md MODEL_REGISTRY.md RIGHTS_POLICY.md
+include ReLyric_AI_Codex_Specification.md
+recursive-include configs *.json
+recursive-include scripts *.py *.sh *.ps1
+recursive-include fixtures *.md *.json
+recursive-include docs *.md *.json
+recursive-include tests *.py

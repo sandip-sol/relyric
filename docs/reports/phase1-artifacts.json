@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "projects": [
+    {
+      "project_id": "synthetic-validated",
+      "engineering_checks": "PASS",
+      "duration": 24.0,
+      "sample_rate": 44100,
+      "channels": 2,
+      "input_sha256": "c2eba6655f3ba6433851970d70a1768bac4910e1dd33c93d1e9801b6041ecd46",
+      "artifact_hashes": {
+        "source_original": "c2eba6655f3ba6433851970d70a1768bac4910e1dd33c93d1e9801b6041ecd46",
+        "source_instrumental": "5f006608a54ad525aafa08b67baa4496c528d883b7bb3ccd6ccd205c83997f10",
+        "source_vocals": "6255e88fe25b37d5c7237edce999edeb2c53ade7796a4a86c865abb7beeeb090",
+        "working": "744dabf837efebccaa1992ca834639f2ca7ca5dda9de612ce9ffea0b1a1ba3fe",
+        "instrumental": "fa8446ae9a0664c1bce614807d2618f757b3617db836951796fd92f539dee0ef",
+        "vocals": "67ff3f303f6c4bba84370460e95a3aacfd980b12b884b261948e59c721b59c5a",
+        "dsp": "fd9e81d2e089872885d9f63c3f599512103f5e377d29b208f3634270d192c4d8",
+        "analysis": "fd9e81d2e089872885d9f63c3f599512103f5e377d29b208f3634270d192c4d8"
+      },
+      "checksum_verified": {
+        "source_original": true,
+        "source_instrumental": true,
+        "source_vocals": true,
+        "working": true,
+        "instrumental": true,
+        "vocals": true,
+        "dsp": true,
+        "analysis": true
+      },
+      "audio": {
+        "instrumental": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "frames": 1058400,
+          "duration": 24.0,
+          "peak": 0.5211165547370911,
+          "rms": 0.10419800231300702,
+          "samples_at_or_above_full_scale": 0
+        },
+        "vocals": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "frames": 1058400,
+          "duration": 24.0,
+          "peak": 0.07999998331069946,
+          "rms": 0.04144116311221523,
+          "samples_at_or_above_full_scale": 0
+        }
+      },
+      "bpm": {
+        "schema_version": "1.0",
+        "value": 120.18531976744185,
+        "confidence": 0.9911365592165986,
+        "method": "librosa beat tracker; confidence is interval regularity",
+        "reason": "Uncalibrated confidence; half/double-tempo ambiguity remains"
+      },
+      "key": {
+        "schema_version": "1.0",
+        "value": "C major",
+        "confidence": 0.5406755526748028,
+        "method": "Krumhansl chroma correlation; confidence is uncalibrated margin",
+        "reason": "Western major/minor hypothesis; may not describe modal or raga music"
+      },
+      "transcription_segment_count": 0,
+      "pitch_point_count": 304,
+      "phrase_count": 6,
+      "unavailable": {
+        "downbeats": "No verified metre/downbeat estimator",
+        "sections": "No verified structural segmentation model",
+        "transcription": "Transcription was not requested"
+      },
+      "stage_seconds": {
+        "ingest_seconds": 0.172,
+        "separation_seconds": 0.435,
+        "analysis_seconds": 3.517,
+        "transcription_seconds": 0.009
+      },
+      "listening_review": "NOT RUN — requires human reviewer",
+      "separation_quality_score": null,
+      "quality_reason": "No annotated reference stems; no SDR/leakage claim"
+    },
+    {
+      "project_id": "fishin-validation",
+      "engineering_checks": "PASS",
+      "duration": 25.0,
+      "sample_rate": 44100,
+      "channels": 2,
+      "input_sha256": "0a047593fbdebcb98f5f9d07ce0144b235c78693d8a8406261f8287652fb0fe3",
+      "artifact_hashes": {
+        "source_original": "0a047593fbdebcb98f5f9d07ce0144b235c78693d8a8406261f8287652fb0fe3",
+        "working": "0a047593fbdebcb98f5f9d07ce0144b235c78693d8a8406261f8287652fb0fe3",
+        "instrumental": "677725f38c6db4bf6d57b95b12db1309f05199370bc3ffb2b7e10579f20ab88e",
+        "vocals": "30d8af7a1cf530c0d84a69cee0d05b1ce4474c5e740d50654ce76b5c624275d3",
+        "dsp": "6788283a2f1da6986632760646be76b66a3a998cd1dfd4be89c1ff8464a720b3",
+        "analysis": "5aad346750b8abb47e2b48991dc60d858fa4808589122359c97d77aa1a7b136a"
+      },
+      "checksum_verified": {
+        "source_original": true,
+        "working": true,
+        "instrumental": true,
+        "vocals": true,
+        "dsp": true,
+        "analysis": true
+      },
+      "audio": {
+        "instrumental": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "frames": 1102500,
+          "duration": 25.0,
+          "peak": 0.8235029578208923,
+          "rms": 0.116367981235817,
+          "samples_at_or_above_full_scale": 0
+        },
+        "vocals": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "frames": 1102500,
+          "duration": 25.0,
+          "peak": 0.6265668272972107,
+          "rms": 0.11174145635645916,
+          "samples_at_or_above_full_scale": 0
+        }
+      },
+      "bpm": {
+        "schema_version": "1.0",
+        "value": 117.45383522727273,
+        "confidence": 0.8872397621109658,
+        "method": "librosa beat tracker; confidence is interval regularity",
+        "reason": "Uncalibrated confidence; half/double-tempo ambiguity remains"
+      },
+      "key": {
+        "schema_version": "1.0",
+        "value": "A# major",
+        "confidence": 0.5357357691784338,
+        "method": "Krumhansl chroma correlation; confidence is uncalibrated margin",
+        "reason": "Western major/minor hypothesis; may not describe modal or raga music"
+      },
+      "transcription_segment_count": 3,
+      "pitch_point_count": 410,
+      "phrase_count": 8,
+      "unavailable": {
+        "downbeats": "No verified metre/downbeat estimator",
+        "sections": "No verified structural segmentation model"
+      },
+      "stage_seconds": {
+        "ingest_seconds": 0.121,
+        "separation_seconds": 25.169,
+        "analysis_seconds": 2.823,
+        "transcription_seconds": 2.776
+      },
+      "listening_review": "NOT RUN — requires human reviewer",
+      "separation_quality_score": null,
+      "quality_reason": "No annotated reference stems; no SDR/leakage claim"
+    }
+  ]
+}

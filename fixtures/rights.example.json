@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "owner": "REPLACE with rights holder/licensor",
+  "track": "REPLACE with track title",
+  "source": "REPLACE with source/evidence reference",
+  "recording_permission": false,
+  "composition_permission": false,
+  "lyrics_adaptation_permission": false,
+  "private_processing": false,
+  "recording_reuse": false,
+  "allowed_modifications": [],
+  "distribution_territories": [],
+  "commercial_use": false,
+  "public_distribution": false,
+  "external_processing": false,
+  "training": false,
+  "voice_consent": "not_requested",
+  "expires": null,
+  "evidence": "REPLACE with actual licence/permission location",
+  "reviewer": "REPLACE with reviewing person",
+  "approval_state": "unknown",
+  "asset_sha256": ["REPLACE with lowercase SHA-256 of each authorised audio asset"]
+}

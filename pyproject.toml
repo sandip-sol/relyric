@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relyric-ai"
+version = "0.1.0"
+description = "Local-first, rights-aware audio intelligence for ReLyric"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "numpy==2.2.6", "scipy==1.15.3", "soundfile==0.13.1",
+  "librosa==0.11.0", "pydantic==2.11.7", "filelock==3.18.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.1", "ruff==0.12.1", "build==1.2.2.post1"]
+
+[project.scripts]
+relyric = "relyric.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["packages"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: real external model integration (explicit opt-in)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
