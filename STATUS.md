@@ -2,8 +2,9 @@
 
 **Project setup and Phase 1 engineering slice implemented. Overall specification is not complete.**
 Real local separation and transcription run successfully on a permitted 25-second
-singing fixture. Phase 1's broader musical-validation gate remains open: annotated
-quality benchmarking, listening review, and structural analysis are not complete.
+singing fixture. The user reported a positive listening review of this clip on
+2026-12-15. Phase 1's broader musical-validation gate remains open: annotated
+quality benchmarking and structural analysis are not complete.
 Phases 2–7 have not been started; the web studio is gated by Phase 5.
 
 ## Environment inspected
@@ -61,6 +62,22 @@ Combined CLI wall time: **31.52 s**; maximum resident set: **1,772,536 KiB** (ab
 measured by `/usr/bin/time -v`. Initial separation/DSP-only run: 29.20 s / 1,678,572 KiB.
 Two CPU threads, seven-second Demucs segments, zero random shifts. No speed SLA is implied.
 
+### Human listening review — PASS for the reviewed clip
+
+On 2026-12-15 (Asia/Calcutta), the user reported the following after being directed
+to the `fishin-validation` instrumental and vocal stems listed above:
+
+- Singer audible in instrumental: **none**.
+- Instrumental quality: **clean**.
+- Vocal clarity: **clear**.
+
+This is a subjective user review of one 25-second clip, not an automated measurement
+or an independent assistant audition. It supports acceptable perceived separation
+for this clip; it does not establish zero measurable residual vocals, general-song
+quality, transcription accuracy, or AI singing quality. No numerical listening
+scores were supplied. Annotated separation and tempo/key benchmarks remain NOT RUN.
+This update only records review evidence; no code changed and tests were not rerun.
+
 ### Deterministic DSP fixture — PASS
 
 ```bash
@@ -102,16 +119,19 @@ CI workflow is provided; remote CI has not run. Windows setup and CUDA: NOT RUN.
 - **BLOCKED for commercial model use:** Demucs weights are restricted to scientific
   purposes by the upstream maintainer. Obtain suitable permission or validate a
   separately licensed alternative; supplied authorised studio stems remain supported.
-- **NOT RUN:** human audition, annotated singing separation metrics, residual-vocal
-  measurement and annotated real-song tempo/key accuracy. Inspect the actual outputs
-  and record reviewer observations before describing quality as acceptable.
+- **PASS for this clip's user audition:** no singer heard in the instrumental,
+  clean instrumental quality, and clear vocals; see the dated listening review above.
+- **NOT RUN:** annotated singing separation metrics, residual-vocal measurement
+  and annotated real-song tempo/key accuracy. The listening review does not replace
+  these measurements.
 - **UNAVAILABLE:** verified sections/downbeats. Chords, activity boundaries and pitch
   are conservative DSP estimates with limitations, not reliable musical annotations.
 - **NOT APPROVED:** Whisper words require human correction; no lyric plan exists.
 - **NOT STARTED:** lyric generation, creative melody, licensed AI singing, mixing/export,
   full-stack UI and Indian-language release validation.
 
-Smallest next step: review/annotate the saved real stems and analysis, add the missing
-structural analysis/manual annotation path, and resolve provider permissions for the
+Smallest next step: add the missing structural analysis/manual annotation path,
+review/correct the saved transcript, benchmark against reviewed annotations, and
+resolve provider permissions for the
 intended usage. Then open Phase 2 using adaptation-authorised material and explicit
 human lyric approval. Do not build the frontend before the Phase 5 quality gate.
