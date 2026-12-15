@@ -29,6 +29,8 @@ def main():
             from demucs.apply import apply_model
             from demucs.states import load_model
 
+            from .storage import write_audio
+
             # PyTorch pickle checkpoints must come from the verified upstream source.
             package = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
             model = load_model(package).eval()
@@ -64,7 +66,7 @@ def main():
                 if original_channels == 1:
                     data = data.mean(axis=0, keepdims=True)
                 data = librosa.util.fix_length(data, size=original_frames, axis=-1)
-                sf.write(args.output / f"{name}.wav", data.T, sr, subtype="FLOAT")
+                write_audio(args.output / f"{name}.wav", data.T, sr)
         else:
             import whisper
 
@@ -86,11 +88,14 @@ def main():
                 )
                 raise SystemExit(1)
             model = whisper.load_model(str(args.checkpoint), device=args.device)
+            # Whisper retries at higher temperatures when output loops or is improbable.
+            # Those retries sample, so seed them to keep repeated runs identical.
+            torch.manual_seed(0)
             result = model.transcribe(
                 str(args.input),
                 language=args.language,
                 fp16=False,
-                temperature=0,
+                temperature=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
                 condition_on_previous_text=False,
             )
             segments = [
@@ -104,13 +109,19 @@ def main():
                 for i, s in enumerate(result["segments"])
                 if s["end"] > s["start"]
             ]
+            warnings = ["Unreviewed ASR: sung words may be incorrect or hallucinated"]
+            looping = sum(s["compression_ratio"] > 2.4 for s in result["segments"])
+            if looping:
+                warnings.append(f"{looping} segment(s) still look like a repetition loop")
+            if any(s["temperature"] > 0 for s in result["segments"]):
+                warnings.append("Some segments needed a lower-confidence decoding retry")
             atomic_json(
                 args.output / "transcription.json",
                 {
                     "provider": "whisper",
                     "language": result["language"],
                     "segments": segments,
-                    "warnings": ["Unreviewed ASR: sung words may be incorrect or hallucinated"],
+                    "warnings": warnings,
                 },
             )
     except Exception as exc:

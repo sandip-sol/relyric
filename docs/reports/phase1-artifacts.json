@@ -2,21 +2,27 @@
   "schema_version": "1.0",
   "projects": [
     {
-      "project_id": "synthetic-validated",
+      "project_id": "synthetic-phase1",
       "engineering_checks": "PASS",
       "duration": 24.0,
       "sample_rate": 44100,
       "channels": 2,
-      "input_sha256": "c2eba6655f3ba6433851970d70a1768bac4910e1dd33c93d1e9801b6041ecd46",
+      "input_sha256": "53c2340849eeeeee92d98e319588f83576856dbd90fb30145602100e66352100",
       "artifact_hashes": {
-        "source_original": "c2eba6655f3ba6433851970d70a1768bac4910e1dd33c93d1e9801b6041ecd46",
-        "source_instrumental": "5f006608a54ad525aafa08b67baa4496c528d883b7bb3ccd6ccd205c83997f10",
-        "source_vocals": "6255e88fe25b37d5c7237edce999edeb2c53ade7796a4a86c865abb7beeeb090",
+        "source_original": "53c2340849eeeeee92d98e319588f83576856dbd90fb30145602100e66352100",
+        "source_instrumental": "9b7e5b292de37b0124d15c7f2a2b76bc33df05c7268fedc37a905a42e5bdb279",
+        "source_vocals": "409b8da3ebd11078b18f5a078abe2fb9a299997f4060c31b457d24525d9a113d",
         "working": "744dabf837efebccaa1992ca834639f2ca7ca5dda9de612ce9ffea0b1a1ba3fe",
         "instrumental": "fa8446ae9a0664c1bce614807d2618f757b3617db836951796fd92f539dee0ef",
         "vocals": "67ff3f303f6c4bba84370460e95a3aacfd980b12b884b261948e59c721b59c5a",
-        "dsp": "fd9e81d2e089872885d9f63c3f599512103f5e377d29b208f3634270d192c4d8",
-        "analysis": "fd9e81d2e089872885d9f63c3f599512103f5e377d29b208f3634270d192c4d8"
+        "dsp": "1b4dcc5f4124cf1eb7ea8613a374679969644bccd3ea6eb73f681fcdb53c46fa",
+        "analysis": "1b4dcc5f4124cf1eb7ea8613a374679969644bccd3ea6eb73f681fcdb53c46fa",
+        "review_7b7df7c4ab2dc841a4b78d1e6e7e6dc22eef904b1baa5582a750614f6cac302c": "7e16c2a08fc8974b103f7c04cd5d3b2a205c3b761cbaf8500cd11fbbe20fe2f5",
+        "review": "7e16c2a08fc8974b103f7c04cd5d3b2a205c3b761cbaf8500cd11fbbe20fe2f5",
+        "reviewed_analysis_d2a16139727e70388d82c107318fc948ab59c3bba30e7b8de067cf26bab1ce3f": "83b054629673f3e0eabfb2d1ff4e1903c9ed6eb6fb2e3af9b9810513999b9fc7",
+        "reviewed_analysis": "83b054629673f3e0eabfb2d1ff4e1903c9ed6eb6fb2e3af9b9810513999b9fc7",
+        "benchmark_d9285e3a84eab9034f23837b2b6d9ac0ede20565b8a03a1080da7fce645ebe22": "2a989664fc07b3770f61d779d93e74512d318f85ebb2124772b104bd20afc52a",
+        "benchmark": "2a989664fc07b3770f61d779d93e74512d318f85ebb2124772b104bd20afc52a"
       },
       "checksum_verified": {
         "source_original": true,
@@ -26,7 +32,13 @@
         "instrumental": true,
         "vocals": true,
         "dsp": true,
-        "analysis": true
+        "analysis": true,
+        "review_7b7df7c4ab2dc841a4b78d1e6e7e6dc22eef904b1baa5582a750614f6cac302c": true,
+        "review": true,
+        "reviewed_analysis_d2a16139727e70388d82c107318fc948ab59c3bba30e7b8de067cf26bab1ce3f": true,
+        "reviewed_analysis": true,
+        "benchmark_d9285e3a84eab9034f23837b2b6d9ac0ede20565b8a03a1080da7fce645ebe22": true,
+        "benchmark": true
       },
       "audio": {
         "instrumental": {
@@ -50,9 +62,9 @@
       },
       "bpm": {
         "schema_version": "1.0",
-        "value": 120.18531976744185,
+        "value": 120.02467923803925,
         "confidence": 0.9911365592165986,
-        "method": "librosa beat tracker; confidence is interval regularity",
+        "method": "librosa beat tracker, line fit; confidence is interval regularity",
         "reason": "Uncalibrated confidence; half/double-tempo ambiguity remains"
       },
       "key": {
@@ -66,22 +78,64 @@
       "pitch_point_count": 304,
       "phrase_count": 6,
       "unavailable": {
-        "downbeats": "No verified metre/downbeat estimator",
-        "sections": "No verified structural segmentation model",
-        "transcription": "Transcription was not requested"
+        "downbeats": "No verified metre/downbeat estimator; supply a musician's review",
+        "transcription": "Transcription was not requested",
+        "sections": "Recording too short or no boundary passed the contrast threshold"
       },
       "stage_seconds": {
-        "ingest_seconds": 0.172,
-        "separation_seconds": 0.435,
-        "analysis_seconds": 3.517,
-        "transcription_seconds": 0.009
+        "ingest_seconds": 0.161,
+        "separation_seconds": 0.542,
+        "analysis_seconds": 2.819,
+        "transcription_seconds": 0.006
+      },
+      "section_count": 0,
+      "residual_vocals_estimate": {
+        "relative_to_vocals_db": -100.0,
+        "relative_to_instrumental_db": -100.0,
+        "floor_relative_to_vocals_db": -100.0,
+        "above_floor": false,
+        "method": "Phase-coherent energy shared by both stems while the vocal stem is active",
+        "reason": "Estimate without clean references; human listening still required. At or below the floor, treat the floor as an upper bound"
       },
       "listening_review": "NOT RUN — requires human reviewer",
-      "separation_quality_score": null,
-      "quality_reason": "No annotated reference stems; no SDR/leakage claim"
+      "annotation_scores": {
+        "bpm": {
+          "estimate": 120.0247,
+          "reference": 120.0,
+          "error_bpm": 0.0247,
+          "octave_adjusted_error_bpm": 0.0247,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        "key": {
+          "estimate": "C major",
+          "reference": "C major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        "beats": {
+          "precision": 0.9592,
+          "recall": 1.0,
+          "f1": 0.9792,
+          "window_seconds": 0.07,
+          "estimated_count": 49,
+          "reference_count": 47
+        }
+      },
+      "reference_separation_scores": null,
+      "not_measured": {
+        "downbeats": "No reviewed annotation",
+        "sections": "No reviewed annotation",
+        "chords": "No reviewed annotation",
+        "vocal_phrases": "No reviewed annotation",
+        "transcription": "No reviewed annotation",
+        "separation": "No independent clean reference stems supplied",
+        "listening": "No human listening review imported"
+      }
     },
     {
-      "project_id": "fishin-validation",
+      "project_id": "fishin-phase1",
       "engineering_checks": "PASS",
       "duration": 25.0,
       "sample_rate": 44100,
@@ -90,10 +144,16 @@
       "artifact_hashes": {
         "source_original": "0a047593fbdebcb98f5f9d07ce0144b235c78693d8a8406261f8287652fb0fe3",
         "working": "0a047593fbdebcb98f5f9d07ce0144b235c78693d8a8406261f8287652fb0fe3",
-        "instrumental": "677725f38c6db4bf6d57b95b12db1309f05199370bc3ffb2b7e10579f20ab88e",
-        "vocals": "30d8af7a1cf530c0d84a69cee0d05b1ce4474c5e740d50654ce76b5c624275d3",
-        "dsp": "6788283a2f1da6986632760646be76b66a3a998cd1dfd4be89c1ff8464a720b3",
-        "analysis": "5aad346750b8abb47e2b48991dc60d858fa4808589122359c97d77aa1a7b136a"
+        "instrumental": "73d7799b55e790715be070527c4abe4c5741934d3d1b3230fa6a39cf9af943ff",
+        "vocals": "499e02702bc8f482ba987316b984932a018b96e3180ee725b7c96106691c0d38",
+        "dsp": "8c598e92f2e51463fc806f59c4a5fa843957ff6ec9df8fd64bfbb4c0f2bb1c7c",
+        "analysis": "9890b58c633614188d1d92d5902180a5cbead1930b207b9005b8df0cabdcdc55",
+        "review_c74e287434eadca8357b2c2819b69ea1f976440ad1c186767acd7017a353a377": "d73a0a0357e5c4e2903051c7ddccc249d81f0ef969df833667ad7d290f25bd08",
+        "review": "d73a0a0357e5c4e2903051c7ddccc249d81f0ef969df833667ad7d290f25bd08",
+        "reviewed_analysis_d5bd7466cc162af5b837bf9ad2f331b8ffec90ef66a7bc04b5d459187549e1aa": "71331ccdde392a33b5fe3366b589765032eb4edff30832c016f1bf16e9d3d695",
+        "reviewed_analysis": "71331ccdde392a33b5fe3366b589765032eb4edff30832c016f1bf16e9d3d695",
+        "benchmark_1599b1606664e94ec4a245933240300b9524a60e699c2cbb91d61db02b9aa491": "50077d54aaa681e14a3a729d9ba4e512adc0f6ba3a2dc230e96f731c86e43ce3",
+        "benchmark": "50077d54aaa681e14a3a729d9ba4e512adc0f6ba3a2dc230e96f731c86e43ce3"
       },
       "checksum_verified": {
         "source_original": true,
@@ -101,7 +161,13 @@
         "instrumental": true,
         "vocals": true,
         "dsp": true,
-        "analysis": true
+        "analysis": true,
+        "review_c74e287434eadca8357b2c2819b69ea1f976440ad1c186767acd7017a353a377": true,
+        "review": true,
+        "reviewed_analysis_d5bd7466cc162af5b837bf9ad2f331b8ffec90ef66a7bc04b5d459187549e1aa": true,
+        "reviewed_analysis": true,
+        "benchmark_1599b1606664e94ec4a245933240300b9524a60e699c2cbb91d61db02b9aa491": true,
+        "benchmark": true
       },
       "audio": {
         "instrumental": {
@@ -127,7 +193,7 @@
         "schema_version": "1.0",
         "value": 117.45383522727273,
         "confidence": 0.8872397621109658,
-        "method": "librosa beat tracker; confidence is interval regularity",
+        "method": "librosa beat tracker, line fit; confidence is interval regularity",
         "reason": "Uncalibrated confidence; half/double-tempo ambiguity remains"
       },
       "key": {
@@ -141,18 +207,44 @@
       "pitch_point_count": 410,
       "phrase_count": 8,
       "unavailable": {
-        "downbeats": "No verified metre/downbeat estimator",
-        "sections": "No verified structural segmentation model"
+        "downbeats": "No verified metre/downbeat estimator; supply a musician's review",
+        "sections": "Recording too short or no boundary passed the contrast threshold"
       },
       "stage_seconds": {
-        "ingest_seconds": 0.121,
-        "separation_seconds": 25.169,
-        "analysis_seconds": 2.823,
-        "transcription_seconds": 2.776
+        "ingest_seconds": 0.129,
+        "separation_seconds": 25.732,
+        "analysis_seconds": 2.744,
+        "transcription_seconds": 3.144
       },
-      "listening_review": "NOT RUN — requires human reviewer",
-      "separation_quality_score": null,
-      "quality_reason": "No annotated reference stems; no SDR/leakage claim"
+      "section_count": 0,
+      "residual_vocals_estimate": {
+        "relative_to_vocals_db": -27.271,
+        "relative_to_instrumental_db": -27.096,
+        "floor_relative_to_vocals_db": -28.703,
+        "above_floor": true,
+        "method": "Phase-coherent energy shared by both stems while the vocal stem is active",
+        "reason": "Estimate without clean references; human listening still required. At or below the floor, treat the floor as an upper bound"
+      },
+      "listening_review": {
+        "schema_version": "1.0",
+        "reviewed_on": "2026-12-15",
+        "singer_in_instrumental": "none",
+        "instrumental_quality": "clean",
+        "vocal_clarity": "clear"
+      },
+      "annotation_scores": {},
+      "reference_separation_scores": null,
+      "not_measured": {
+        "bpm": "No reviewed annotation",
+        "key": "No reviewed annotation",
+        "beats": "No reviewed annotation",
+        "downbeats": "No reviewed annotation",
+        "sections": "No reviewed annotation",
+        "chords": "No reviewed annotation",
+        "vocal_phrases": "No reviewed annotation",
+        "transcription": "No reviewed annotation",
+        "separation": "No independent clean reference stems supplied"
+      }
     }
   ]
 }

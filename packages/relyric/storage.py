@@ -6,6 +6,9 @@ import shutil
 import tempfile
 from pathlib import Path
 
+import numpy as np
+from scipy.io import wavfile
+
 from .contracts import Artifact
 from .errors import ReLyricError
 
@@ -74,6 +77,12 @@ def preserve(source: Path, destination: Path, expected_hash: str):
     finally:
         if os.path.exists(temp):
             os.unlink(temp)
+
+
+def write_audio(path: Path, audio: np.ndarray, sample_rate: int):
+    """Byte-reproducible float32 WAV. libsndfile stamps the current time into its header,
+    which would make identical audio hash differently on every run."""
+    wavfile.write(path, sample_rate, np.ascontiguousarray(audio, dtype=np.float32))
 
 
 def artifact(root: Path, path: Path, stage: str) -> Artifact:

@@ -1,11 +1,96 @@
 # Status — 2026-12-15 (Asia/Calcutta)
 
-**Project setup and Phase 1 engineering slice implemented. Overall specification is not complete.**
-Real local separation and transcription run successfully on a permitted 25-second
-singing fixture. The user reported a positive listening review of this clip on
-2026-12-15. Phase 1's broader musical-validation gate remains open: annotated
-quality benchmarking and structural analysis are not complete.
-Phases 2–7 have not been started; the web studio is gated by Phase 5.
+**Phase 1 exit gate: PASS (version 0.2.0), for private scientific validation.** A real
+authorised singing recording decodes, real separation completes, analysis is persisted
+and the original is traceable by hash. Phase 1 is not cleared for commercial use: the
+Demucs weights are research-only (BLOCKED below). Phases 2–7 have not been started;
+the web studio is gated by Phase 5.
+
+## Phase 1 completion — version 0.2.0
+
+Added since 0.1.0: human review import, `benchmark` command, reference-based separation
+scores, residual-vocal estimate, section heuristic, untimed supplied lyrics, and an
+annotated benchmark on openly licensed real recordings.
+
+### Annotated benchmark
+
+`docs/reports/phase1-benchmark.json`. Items were fixed before scoring; labels are
+independent of ReLyric. These are small samples and do not predict other songs.
+
+| Measurement | Material | Result |
+| --- | --- | --- |
+| Tempo within 2 BPM | 24 labelled tone/click fixtures, 70–162 BPM | **24/24**, largest error 0.27 BPM |
+| Tempo within 2 BPM | 8 full CC BY instrumentals, composer-published BPM | **8/8**, largest error 1.05 BPM |
+| Key, exact | 24 labelled tone fixtures, all major/minor keys | **24/24** |
+| Key, exact | 20 unaccompanied sung scales/excerpts, written key | **9/20 (45%)**; weighted score 0.51 |
+| Separation, SI-SDR gain | 3 controlled mixes of real singing and real music | median **20.7 dB** instrumental, **21.4 dB** vocals |
+| True vocal leakage left in instrumental | same 3 mixes | **−38.5, −30.1, −37.3 dB** relative to the vocals |
+| Residual estimate without references | same 3 mixes | **−38.1, −29.2, −38.6 dB** |
+| Whisper tiny.en word error rate | same 3 mixes, known words | **22%, 67%, 33%** |
+
+- **Key detection is not reliable on real singing.** Unaccompanied voice is harder than
+  the accompaniment the pipeline normally uses, and singers may have transposed, but no
+  annotated accompanied recordings were tested. Treat every key as a suggestion.
+- **Transcripts need human correction.** On these mixes, between one word in five and two in three were wrong.
+- The mixes join unrelated recordings at equal loudness. Real productions with reverb
+  and backing vocals are harder to separate.
+- The tempo steadiness limit (0.15 beat), the residual formula and Whisper's retry
+  setting were corrected after seeing the first run. First-run results: tones 23/24,
+  real tempo 7/8, word error rate 22%, 67% and 311%.
+
+### Defects found by the benchmark and fixed
+
+1. Whisper end times can pass the end of a recording, which failed the whole
+   transcription stage. They are now trimmed with a warning.
+2. Float WAV headers contained the current time, so identical audio hashed differently.
+   This broke fixture reproducibility and resuming a half-published separation.
+3. Whisper could loop ("O, O, O…") because its own retry was disabled. It is enabled
+   with a fixed seed, and remaining loops are reported.
+4. Tempo was rounded to a grid about 3 BPM wide. Steady beats now give a fitted tempo.
+
+### Real song — `workspace/projects/fishin-phase1`
+
+*Let's Go Fishin'* excerpt, same fixture as below. 32.69 s wall time, 1,730,872 KiB peak.
+Both stems are sample-identical to the `fishin-validation` stems the user reviewed, so
+that listening review (no singer heard, clean, clear) was imported with its source.
+Residual estimate: −27.3 dB, just above its −28.7 dB floor. Tempo estimate 117.5 BPM with
+uneven beats; key estimate A# major. Neither has been checked by a musician. No section
+boundary was found in the 25-second clip.
+
+### Checks
+
+| Command | Result |
+| --- | --- |
+| `RELYRIC_RUN_MODELS=1 .venv/bin/python -m pytest -q --junitxml=workspace/reports/all-tests.xml` | **PASS — 90 tests**, including real Demucs + Whisper; 53.50 s |
+| `.venv/bin/ruff check .` and `.venv/bin/ruff format --check .` | **PASS** |
+| `.venv/bin/python -m build --no-isolation` | **PASS**, `dist/relyric_ai-0.2.0*` |
+| `.venv/bin/python -m pip check` | **PASS** |
+| `.venv/bin/python scripts/phase1_benchmark.py --models --output docs/reports/phase1-benchmark.json` | **PASS**, 152.32 s, 1,719,504 KiB peak |
+| Repeat `fishin-phase1` analyze after importing the review | **PASS**, four stages reused |
+| `.venv/bin/python scripts/verify_artifacts.py workspace/projects/synthetic-phase1 workspace/projects/fishin-phase1 --output docs/reports/phase1-artifacts.json` | **PASS** |
+
+Windows setup, CUDA and remote CI: **NOT RUN**.
+
+## Open items and next action
+
+- **BLOCKED for commercial use:** upstream restricts the Demucs weights to scientific
+  purposes. Obtain permission, validate a separately licensed separator, or use supplied
+  authorised studio stems, which remain supported.
+- **UNAVAILABLE:** automatic downbeats, with no verified estimator. They can be entered
+  through the review path.
+- **UNVERIFIED:** chords, vocal phrases, pitch and sections have no real-music labels.
+  Sections were tested only on constructed audio.
+- **NOT RUN:** musician annotation and corrected transcript for `fishin-phase1`. A draft
+  and checklist are in `workspace/projects/fishin-phase1/analysis/`.
+- **NOT STARTED:** lyric generation, creative melody, AI singing, mixing/export, web
+  studio and Indian-language validation.
+
+Next: Phase 2 (lyrics). It needs material whose rights allow lyric adaptation, which the
+current song's manifest does not grant, plus a corrected transcript and human lyric approval.
+
+# Earlier evidence — version 0.1.0
+
+Kept as recorded. Version 0.2.0 refuses to resume 0.1.0 projects; their files are unchanged.
 
 ## Environment inspected
 
@@ -113,25 +198,3 @@ as correct because no ground truth is available. Synthetic tempo/key evidence is
 
 The ordinary suite skips the one opt-in model integration test unless `RELYRIC_RUN_MODELS=1`.
 CI workflow is provided; remote CI has not run. Windows setup and CUDA: NOT RUN.
-
-## Open gates and next action
-
-- **BLOCKED for commercial model use:** Demucs weights are restricted to scientific
-  purposes by the upstream maintainer. Obtain suitable permission or validate a
-  separately licensed alternative; supplied authorised studio stems remain supported.
-- **PASS for this clip's user audition:** no singer heard in the instrumental,
-  clean instrumental quality, and clear vocals; see the dated listening review above.
-- **NOT RUN:** annotated singing separation metrics, residual-vocal measurement
-  and annotated real-song tempo/key accuracy. The listening review does not replace
-  these measurements.
-- **UNAVAILABLE:** verified sections/downbeats. Chords, activity boundaries and pitch
-  are conservative DSP estimates with limitations, not reliable musical annotations.
-- **NOT APPROVED:** Whisper words require human correction; no lyric plan exists.
-- **NOT STARTED:** lyric generation, creative melody, licensed AI singing, mixing/export,
-  full-stack UI and Indian-language release validation.
-
-Smallest next step: add the missing structural analysis/manual annotation path,
-review/correct the saved transcript, benchmark against reviewed annotations, and
-resolve provider permissions for the
-intended usage. Then open Phase 2 using adaptation-authorised material and explicit
-human lyric approval. Do not build the frontend before the Phase 5 quality gate.

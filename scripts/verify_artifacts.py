@@ -26,6 +26,12 @@ def verify(root: Path) -> dict:
     ), "Duration mismatch"
     assert all(info["samples_at_or_above_full_scale"] == 0 for info in audio.values()), "Clipping"
     assert manifest.input_sha256 == sha256(root / "source/original.asset"), "Input changed"
+    scored = manifest.artifacts.get("benchmark")
+    benchmark = (
+        json.loads(safe_path(root, scored.storage_key).read_text())
+        if scored
+        else {"listening": None, "metrics": {}, "separation": None, "not_measured": "all"}
+    )
     return {
         "project_id": manifest.project_id,
         "engineering_checks": "PASS",
@@ -45,9 +51,12 @@ def verify(root: Path) -> dict:
         "stage_seconds": {
             key: value for key, value in manifest.provenance.items() if key.endswith("_seconds")
         },
-        "listening_review": "NOT RUN — requires human reviewer",
-        "separation_quality_score": None,
-        "quality_reason": "No annotated reference stems; no SDR/leakage claim",
+        "section_count": len(analysis.sections),
+        "residual_vocals_estimate": manifest.provenance["separation"].get("residual_vocals"),
+        "listening_review": benchmark["listening"] or "NOT RUN — requires human reviewer",
+        "annotation_scores": benchmark["metrics"],
+        "reference_separation_scores": benchmark["separation"],
+        "not_measured": benchmark["not_measured"],
     }
 
 

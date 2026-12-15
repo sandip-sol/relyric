@@ -1,0 +1,779 @@
+{
+  "schema_version": "1.0",
+  "synthetic": {
+    "kind": "Labelled tones and clicks; NOT singing and not evidence for real songs",
+    "tempo": {
+      "count": 24,
+      "within_2_bpm": 24,
+      "rate": 1.0,
+      "items": [
+        {
+          "estimate": 69.9842,
+          "reference": 70,
+          "error_bpm": 0.0158,
+          "octave_adjusted_error_bpm": 0.0158,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 74.2251,
+          "reference": 74,
+          "error_bpm": 0.2251,
+          "octave_adjusted_error_bpm": 0.2251,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 78.0283,
+          "reference": 78,
+          "error_bpm": 0.0283,
+          "octave_adjusted_error_bpm": 0.0283,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 82.0313,
+          "reference": 82,
+          "error_bpm": 0.0313,
+          "octave_adjusted_error_bpm": 0.0313,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 86.2223,
+          "reference": 86,
+          "error_bpm": 0.2223,
+          "octave_adjusted_error_bpm": 0.2223,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 90.0248,
+          "reference": 90,
+          "error_bpm": 0.0248,
+          "octave_adjusted_error_bpm": 0.0248,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 93.9903,
+          "reference": 94,
+          "error_bpm": 0.0097,
+          "octave_adjusted_error_bpm": 0.0097,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 98.2652,
+          "reference": 98,
+          "error_bpm": 0.2652,
+          "octave_adjusted_error_bpm": 0.2652,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 102.0203,
+          "reference": 102,
+          "error_bpm": 0.0203,
+          "octave_adjusted_error_bpm": 0.0203,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 106.0011,
+          "reference": 106,
+          "error_bpm": 0.0011,
+          "octave_adjusted_error_bpm": 0.0011,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 110.217,
+          "reference": 110,
+          "error_bpm": 0.217,
+          "octave_adjusted_error_bpm": 0.217,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 114.0261,
+          "reference": 114,
+          "error_bpm": 0.0261,
+          "octave_adjusted_error_bpm": 0.0261,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 117.9821,
+          "reference": 118,
+          "error_bpm": 0.0179,
+          "octave_adjusted_error_bpm": 0.0179,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 122.2506,
+          "reference": 122,
+          "error_bpm": 0.2506,
+          "octave_adjusted_error_bpm": 0.2506,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 126.0397,
+          "reference": 126,
+          "error_bpm": 0.0397,
+          "octave_adjusted_error_bpm": 0.0397,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 129.9845,
+          "reference": 130,
+          "error_bpm": 0.0155,
+          "octave_adjusted_error_bpm": 0.0155,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 134.2199,
+          "reference": 134,
+          "error_bpm": 0.2199,
+          "octave_adjusted_error_bpm": 0.2199,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 138.0279,
+          "reference": 138,
+          "error_bpm": 0.0279,
+          "octave_adjusted_error_bpm": 0.0279,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 142.0048,
+          "reference": 142,
+          "error_bpm": 0.0048,
+          "octave_adjusted_error_bpm": 0.0048,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 146.2109,
+          "reference": 146,
+          "error_bpm": 0.2109,
+          "octave_adjusted_error_bpm": 0.2109,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 150.0315,
+          "reference": 150,
+          "error_bpm": 0.0315,
+          "octave_adjusted_error_bpm": 0.0315,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 154.0008,
+          "reference": 154,
+          "error_bpm": 0.0008,
+          "octave_adjusted_error_bpm": 0.0008,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 158.1908,
+          "reference": 158,
+          "error_bpm": 0.1908,
+          "octave_adjusted_error_bpm": 0.1908,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        },
+        {
+          "estimate": 162.0123,
+          "reference": 162,
+          "error_bpm": 0.0123,
+          "octave_adjusted_error_bpm": 0.0123,
+          "octave_factor": 1.0,
+          "within_2_bpm": true
+        }
+      ]
+    },
+    "key": {
+      "count": 24,
+      "exact": 24,
+      "rate": 1.0,
+      "items": [
+        {
+          "estimate": "C major",
+          "reference": "C major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "C minor",
+          "reference": "C minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "C# major",
+          "reference": "C# major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "C# minor",
+          "reference": "C# minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "D major",
+          "reference": "D major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "D minor",
+          "reference": "D minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "D# major",
+          "reference": "D# major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "D# minor",
+          "reference": "D# minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "E major",
+          "reference": "E major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "E minor",
+          "reference": "E minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "F major",
+          "reference": "F major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "F minor",
+          "reference": "F minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "F# major",
+          "reference": "F# major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "F# minor",
+          "reference": "F# minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "G major",
+          "reference": "G major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "G minor",
+          "reference": "G minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "G# major",
+          "reference": "G# major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "G# minor",
+          "reference": "G# minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "A major",
+          "reference": "A major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "A minor",
+          "reference": "A minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "A# major",
+          "reference": "A# major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "A# minor",
+          "reference": "A# minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "B major",
+          "reference": "B major",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        },
+        {
+          "estimate": "B minor",
+          "reference": "B minor",
+          "score": 1.0,
+          "exact": true,
+          "relation": "exact"
+        }
+      ]
+    }
+  },
+  "real_tempo": {
+    "kind": "Full CC BY instrumentals; composer-published BPM",
+    "count": 8,
+    "within_2_bpm": 8,
+    "rate": 1.0,
+    "items": [
+      {
+        "item": "Vibe Ace",
+        "estimate": 129.7695,
+        "reference": 130,
+        "error_bpm": 0.2305,
+        "octave_adjusted_error_bpm": 0.2305,
+        "octave_factor": 1.0,
+        "within_2_bpm": true
+      },
+      {
+        "item": "Cipher2",
+        "estimate": 150.0378,
+        "reference": 150,
+        "error_bpm": 0.0378,
+        "octave_adjusted_error_bpm": 0.0378,
+        "octave_factor": 1.0,
+        "within_2_bpm": true
+      },
+      {
+        "item": "Carefree",
+        "estimate": 96.1478,
+        "reference": 96,
+        "error_bpm": 0.1478,
+        "octave_adjusted_error_bpm": 0.1478,
+        "octave_factor": 1.0,
+        "within_2_bpm": true
+      },
+      {
+        "item": "Monkeys Spinning Monkeys",
+        "estimate": 143.648,
+        "reference": 144,
+        "error_bpm": 0.352,
+        "octave_adjusted_error_bpm": 0.352,
+        "octave_factor": 1.0,
+        "within_2_bpm": true
+      },
+      {
+        "item": "Sneaky Snitch",
+        "estimate": 87.0012,
+        "reference": 87,
+        "error_bpm": 0.0012,
+        "octave_adjusted_error_bpm": 0.0012,
+        "octave_factor": 1.0,
+        "within_2_bpm": true
+      },
+      {
+        "item": "Fluffing a Duck",
+        "estimate": 123.0469,
+        "reference": 122,
+        "error_bpm": 1.0469,
+        "octave_adjusted_error_bpm": 1.0469,
+        "octave_factor": 1.0,
+        "within_2_bpm": true
+      },
+      {
+        "item": "Funkorama",
+        "estimate": 101.0013,
+        "reference": 101,
+        "error_bpm": 0.0013,
+        "octave_adjusted_error_bpm": 0.0013,
+        "octave_factor": 1.0,
+        "within_2_bpm": true
+      },
+      {
+        "item": "Wallpaper",
+        "estimate": 92.2852,
+        "reference": 92,
+        "error_bpm": 0.2852,
+        "octave_adjusted_error_bpm": 0.2852,
+        "octave_factor": 1.0,
+        "within_2_bpm": true
+      }
+    ]
+  },
+  "real_key": {
+    "kind": "Unaccompanied real singing; written key from the dataset sheet music",
+    "count": 20,
+    "exact": 9,
+    "rate": 0.45,
+    "mean_weighted_score": 0.51,
+    "items": [
+      {
+        "item": "f1_scales_c_slow_forte_a",
+        "estimate": "C# major",
+        "reference": "C major",
+        "score": 0.0,
+        "exact": false,
+        "relation": "other"
+      },
+      {
+        "item": "f1_scales_f_slow_forte_a",
+        "estimate": "F minor",
+        "reference": "F major",
+        "score": 0.2,
+        "exact": false,
+        "relation": "parallel"
+      },
+      {
+        "item": "f5_scales_c_slow_forte_a",
+        "estimate": "C major",
+        "reference": "C major",
+        "score": 1.0,
+        "exact": true,
+        "relation": "exact"
+      },
+      {
+        "item": "f5_scales_f_slow_forte_a",
+        "estimate": "C major",
+        "reference": "F major",
+        "score": 0.5,
+        "exact": false,
+        "relation": "fifth"
+      },
+      {
+        "item": "m1_scales_c_slow_forte_a",
+        "estimate": "E minor",
+        "reference": "C major",
+        "score": 0.0,
+        "exact": false,
+        "relation": "other"
+      },
+      {
+        "item": "m1_scales_f_slow_forte_a",
+        "estimate": "E minor",
+        "reference": "F major",
+        "score": 0.0,
+        "exact": false,
+        "relation": "other"
+      },
+      {
+        "item": "m4_scales_c_slow_forte_a",
+        "estimate": null,
+        "reference": "C major",
+        "score": 0.0,
+        "exact": false,
+        "relation": "no estimate"
+      },
+      {
+        "item": "m4_scales_f_slow_forte_a",
+        "estimate": "E minor",
+        "reference": "F major",
+        "score": 0.0,
+        "exact": false,
+        "relation": "other"
+      },
+      {
+        "item": "f1_row_straight",
+        "estimate": "C major",
+        "reference": "C major",
+        "score": 1.0,
+        "exact": true,
+        "relation": "exact"
+      },
+      {
+        "item": "f1_dona_straight",
+        "estimate": "F major",
+        "reference": "F major",
+        "score": 1.0,
+        "exact": true,
+        "relation": "exact"
+      },
+      {
+        "item": "f1_caro_straight",
+        "estimate": "D major",
+        "reference": "D major",
+        "score": 1.0,
+        "exact": true,
+        "relation": "exact"
+      },
+      {
+        "item": "f5_row_straight",
+        "estimate": "C major",
+        "reference": "C major",
+        "score": 1.0,
+        "exact": true,
+        "relation": "exact"
+      },
+      {
+        "item": "f5_dona_straight",
+        "estimate": "F major",
+        "reference": "F major",
+        "score": 1.0,
+        "exact": true,
+        "relation": "exact"
+      },
+      {
+        "item": "f5_caro_straight",
+        "estimate": "F minor",
+        "reference": "D major",
+        "score": 0.0,
+        "exact": false,
+        "relation": "other"
+      },
+      {
+        "item": "m1_row_straight",
+        "estimate": "C major",
+        "reference": "C major",
+        "score": 1.0,
+        "exact": true,
+        "relation": "exact"
+      },
+      {
+        "item": "m1_dona_straight",
+        "estimate": "C major",
+        "reference": "F major",
+        "score": 0.5,
+        "exact": false,
+        "relation": "fifth"
+      },
+      {
+        "item": "m1_caro_straight",
+        "estimate": "F# minor",
+        "reference": "D major",
+        "score": 0.0,
+        "exact": false,
+        "relation": "other"
+      },
+      {
+        "item": "m4_row_straight",
+        "estimate": "C major",
+        "reference": "C major",
+        "score": 1.0,
+        "exact": true,
+        "relation": "exact"
+      },
+      {
+        "item": "m4_dona_straight",
+        "estimate": "F major",
+        "reference": "F major",
+        "score": 1.0,
+        "exact": true,
+        "relation": "exact"
+      },
+      {
+        "item": "m4_caro_straight",
+        "estimate": "F# minor",
+        "reference": "D major",
+        "score": 0.0,
+        "exact": false,
+        "relation": "other"
+      }
+    ]
+  },
+  "separation": {
+    "kind": "Real singing and real music from unrelated recordings, mixed at equal RMS",
+    "count": 3,
+    "median_si_sdr_improvement_db": {
+      "instrumental": 20.729,
+      "vocals": 21.392
+    },
+    "median_wer": 0.3333,
+    "items": [
+      {
+        "project_id": "bench-f1-vibe-ace",
+        "duration": 29.072222222222223,
+        "input_sha256": "0ad2284ba11802d2025edf5c452989137931e4146432569d596af4d32fb1c21d",
+        "separation": {
+          "provider": "demucs",
+          "references_sum_to_mixture_db": 100.0,
+          "reference_sha256": {
+            "vocals": "6cfc8dc8ac8342e2ec84f95738a177988fadba724eb12f7cc18b89d58cad1071",
+            "instrumental": "9db57065d659b98bc688ecd7bfc39aa8e622a54e5a985ea7b3d152ffa82ebff4"
+          },
+          "reference_source": "https://zenodo.org/api/records/1442513/files/VocalSet11.zip/content; https://incompetech.com/music/royalty-free/mp3-royaltyfree/",
+          "instrumental": {
+            "si_sdr_db": 21.253,
+            "unprocessed_mixture_si_sdr_db": 0.001,
+            "si_sdr_improvement_db": 21.252,
+            "sdr_db": 21.226,
+            "sir_db": 38.393,
+            "sar_db": 21.421,
+            "leakage_relative_to_true_source_db": -38.546
+          },
+          "vocals": {
+            "si_sdr_db": 22.206,
+            "unprocessed_mixture_si_sdr_db": 0.001,
+            "si_sdr_improvement_db": 22.205,
+            "sdr_db": 22.231,
+            "sir_db": 41.739,
+            "sar_db": 22.326,
+            "leakage_relative_to_true_source_db": -41.801
+          }
+        },
+        "residual_vocals_estimate": {
+          "relative_to_vocals_db": -38.134,
+          "relative_to_instrumental_db": -37.793,
+          "floor_relative_to_vocals_db": -36.901,
+          "above_floor": false,
+          "method": "Phase-coherent energy shared by both stems while the vocal stem is active",
+          "reason": "Estimate without clean references; human listening still required. At or below the floor, treat the floor as an upper bound"
+        },
+        "transcription": {
+          "wer": 0.2222,
+          "word_errors": 8,
+          "reference_words": 36,
+          "estimated_words": 37
+        }
+      },
+      {
+        "project_id": "bench-m4-carefree",
+        "duration": 24.71904761904762,
+        "input_sha256": "daec1bccc840746e1248ae8f9cc18e6aa09c084351cca05f46bf4dff9d4e4f1f",
+        "separation": {
+          "provider": "demucs",
+          "references_sum_to_mixture_db": 100.0,
+          "reference_sha256": {
+            "vocals": "09f7ffb864ac2c94d9123279e6b7b66c53771ecce20f79b070de160bfafd4453",
+            "instrumental": "0081963792cd82b624bfb30c566bc114aa38583bf33df60ea2e8b410f4addddd"
+          },
+          "reference_source": "https://zenodo.org/api/records/1442513/files/VocalSet11.zip/content; https://incompetech.com/music/royalty-free/mp3-royaltyfree/",
+          "instrumental": {
+            "si_sdr_db": 16.245,
+            "unprocessed_mixture_si_sdr_db": -0.01,
+            "si_sdr_improvement_db": 16.255,
+            "sdr_db": 16.346,
+            "sir_db": 29.869,
+            "sar_db": 16.499,
+            "leakage_relative_to_true_source_db": -30.088
+          },
+          "vocals": {
+            "si_sdr_db": 16.261,
+            "unprocessed_mixture_si_sdr_db": -0.01,
+            "si_sdr_improvement_db": 16.271,
+            "sdr_db": 16.362,
+            "sir_db": 29.669,
+            "sar_db": 16.537,
+            "leakage_relative_to_true_source_db": -29.887
+          }
+        },
+        "residual_vocals_estimate": {
+          "relative_to_vocals_db": -29.23,
+          "relative_to_instrumental_db": -29.126,
+          "floor_relative_to_vocals_db": -28.001,
+          "above_floor": false,
+          "method": "Phase-coherent energy shared by both stems while the vocal stem is active",
+          "reason": "Estimate without clean references; human listening still required. At or below the floor, treat the floor as an upper bound"
+        },
+        "transcription": {
+          "wer": 0.6667,
+          "word_errors": 24,
+          "reference_words": 36,
+          "estimated_words": 34
+        }
+      },
+      {
+        "project_id": "bench-f9-funkorama",
+        "duration": 26.278095238095236,
+        "input_sha256": "346b242b97a09bfa968a0128071694bc408f4717f37c2ae125e424a49ff60a00",
+        "separation": {
+          "provider": "demucs",
+          "references_sum_to_mixture_db": 100.0,
+          "reference_sha256": {
+            "vocals": "13f1d8ef118d063df11b99770d5b174c69163eaece46b6547ac46d62d32a2bc7",
+            "instrumental": "1db78871fa680c603c4a5766378df6f39978ac23468d8ee3db09130ee61b5226"
+          },
+          "reference_source": "https://zenodo.org/api/records/1442513/files/VocalSet11.zip/content; https://incompetech.com/music/royalty-free/mp3-royaltyfree/",
+          "instrumental": {
+            "si_sdr_db": 20.731,
+            "unprocessed_mixture_si_sdr_db": 0.002,
+            "si_sdr_improvement_db": 20.729,
+            "sdr_db": 20.761,
+            "sir_db": 37.196,
+            "sar_db": 20.868,
+            "leakage_relative_to_true_source_db": -37.298
+          },
+          "vocals": {
+            "si_sdr_db": 21.394,
+            "unprocessed_mixture_si_sdr_db": 0.002,
+            "si_sdr_improvement_db": 21.392,
+            "sdr_db": 21.425,
+            "sir_db": 40.093,
+            "sar_db": 21.537,
+            "leakage_relative_to_true_source_db": -40.161
+          }
+        },
+        "residual_vocals_estimate": {
+          "relative_to_vocals_db": -38.622,
+          "relative_to_instrumental_db": -38.485,
+          "floor_relative_to_vocals_db": -38.791,
+          "above_floor": true,
+          "method": "Phase-coherent energy shared by both stems while the vocal stem is active",
+          "reason": "Estimate without clean references; human listening still required. At or below the floor, treat the floor as an upper bound"
+        },
+        "transcription": {
+          "wer": 0.3333,
+          "word_errors": 12,
+          "reference_words": 36,
+          "estimated_words": 34
+        }
+      }
+    ]
+  },
+  "limitations": "Small fixed sample. Results do not predict accuracy on other songs."
+}

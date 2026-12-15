@@ -19,5 +19,16 @@ Its BPM, key, transcription and separated-stem quality have no ground-truth labe
 No voice replication or model-training permission is asserted. The fixture is used
 only for local engineering validation, not to authorise product/public distribution.
 
+`python scripts/phase1_benchmark.py --download` fetches the annotated benchmark audio into
+`workspace/fixtures/benchmark/` and checks it against `phase1-benchmark.sha256.json`:
+
+- [VocalSet 1.2](https://doi.org/10.5281/zenodo.1442513), CC BY 4.0: real unaccompanied
+  singing. Its sheet music supplies the key and word labels.
+- Eight instrumentals by Kevin MacLeod ([incompetech.com](https://incompetech.com)),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The composer publishes their BPM.
+
+Attribution and changes are recorded beside the audio. The same limits apply: no voice
+cloning, training or public release.
+
 Synthetic/supplied-stem tests do not replace actual model-backed separation validation.
 The optional Demucs download requires `--demucs-research`; see MODEL_REGISTRY.md.

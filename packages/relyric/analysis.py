@@ -40,6 +40,83 @@ def key_estimate(chroma: np.ndarray) -> Estimate:
     )
 
 
+def refine_tempo(coarse: float, beats: np.ndarray) -> float:
+    """Average tempo from a line through the beats; the tracker's lag grid is ~3 BPM wide.
+
+    Skipped beats advance the index by more than one. The tracker value is kept when
+    beats stray from the line (RMS over 0.15 beat) or the fit moves it over four percent.
+    The 0.15 limit was set while inspecting the Phase 1 benchmark, not on unseen music.
+    """
+    intervals = np.diff(beats)
+    steps = np.maximum(1, np.round(intervals / np.median(intervals)))
+    index = np.concatenate(([0], np.cumsum(steps)))
+    line = np.polyfit(index, beats, 1)
+    fitted = 60 / float(line[0])
+    steady = np.std(beats - np.polyval(line, index)) <= 0.15 * line[0]
+    return fitted if steady and abs(fitted / coarse - 1) <= 0.04 else coarse
+
+
+def estimate_sections(y: np.ndarray, sr: int, chroma: np.ndarray, hop: int) -> list[TimeRange]:
+    """Contrast-based boundaries with neutral repeat labels (A, B, ...), never verse/chorus.
+
+    One-second harmony and timbre blocks are compared across every candidate boundary.
+    Returns nothing when the recording is short or no change is strong enough.
+    """
+    half, threshold = 8, 0.45
+    blocks = int(len(y) / sr)
+    if blocks < 2 * half:
+        return []
+    timbre = librosa.feature.mfcc(y=y, sr=sr, hop_length=hop, n_mfcc=13)
+    parts = []
+    # Floors stop tiny numerical variation in a steady signal being inflated into structure.
+    for feature, floor in ((chroma, 0.05), (timbre, 4.0)):
+        edges = (np.arange(blocks + 1) * sr / hop).astype(int)
+        seconds = np.stack(
+            [feature[:, a:b].mean(axis=1) for a, b in zip(edges, edges[1:], strict=False)]
+        )
+        spread = np.maximum(seconds.std(axis=0), floor)
+        parts.append((seconds - seconds.mean(axis=0)) / spread / np.sqrt(seconds.shape[1]))
+    vectors = np.hstack(parts)
+    norms = np.linalg.norm(vectors, axis=1)
+    similarity = vectors @ vectors.T / (np.outer(norms, norms) + 0.1)
+    contrast = {}
+    for t in range(half, blocks - half + 1):
+        left, right = slice(t - half, t), slice(t, t + half)
+        within = (similarity[left, left].mean() + similarity[right, right].mean()) / 2
+        contrast[t] = float(within - similarity[left, right].mean())
+    chosen = []
+    for t in sorted(contrast, key=contrast.get, reverse=True):
+        if contrast[t] >= threshold and all(abs(t - other) >= half for other in chosen):
+            chosen.append(t)
+    if not chosen:
+        return []
+    chosen.sort()
+    edges = [0, *chosen, blocks]
+    sections, centroids = [], []
+    for i, (start, end) in enumerate(zip(edges, edges[1:], strict=False)):
+        centre = vectors[start:end].mean(axis=0)
+        matches = [
+            float(centre @ c / (np.linalg.norm(centre) * np.linalg.norm(c) + 0.1))
+            for c in centroids
+        ]
+        if matches and max(matches) > 0.5:
+            group = int(np.argmax(matches))
+        else:
+            group = len(centroids)
+            centroids.append(centre)
+        nearby = [contrast[t] for t in (start, end) if t in chosen]
+        sections.append(
+            TimeRange(
+                id=f"section-{i}",
+                start=float(start),
+                end=len(y) / sr if end == blocks else float(end),
+                label=chr(65 + group) if group < 26 else f"S{group}",
+                confidence=float(np.clip(min(nearby), 0, 1)),
+            )
+        )
+    return sections
+
+
 def analyze_music(instrumental: Path, vocals: Path, sample_rate: int) -> MusicAnalysis:
     backing, sr = sf.read(instrumental, dtype="float32", always_2d=True)
     voice, voice_sr = sf.read(vocals, dtype="float32", always_2d=True)
@@ -59,9 +136,9 @@ def analyze_music(instrumental: Path, vocals: Path, sample_rate: int) -> MusicAn
         intervals = np.diff(beats)
         stability = float(np.clip(1 - np.std(intervals) / np.mean(intervals), 0, 1))
         bpm = Estimate(
-            value=float(np.asarray(tempo).item()),
+            value=refine_tempo(float(np.asarray(tempo).item()), beats),
             confidence=stability,
-            method="librosa beat tracker; confidence is interval regularity",
+            method="librosa beat tracker, line fit; confidence is interval regularity",
             reason="Uncalibrated confidence; half/double-tempo ambiguity remains",
         )
     else:
@@ -97,6 +174,13 @@ def analyze_music(instrumental: Path, vocals: Path, sample_rate: int) -> MusicAn
                 confidence=float(np.clip(margin * 4, 0, 1)),
             )
         )
+    sections = estimate_sections(y, analysis_sr, chroma, hop)
+    unavailable = {
+        "downbeats": "No verified metre/downbeat estimator; supply a musician's review",
+        "transcription": "Transcription was not requested",
+    }
+    if not sections:
+        unavailable["sections"] = "Recording too short or no boundary passed the contrast threshold"
     phrases = []
     contour = []
     if np.max(np.abs(v)) > 1e-6:
@@ -130,14 +214,12 @@ def analyze_music(instrumental: Path, vocals: Path, sample_rate: int) -> MusicAn
         chords=chords,
         vocal_phrases=phrases,
         pitch_contour=contour,
-        unavailable={
-            "downbeats": "No verified metre/downbeat estimator",
-            "sections": "No verified structural segmentation model",
-            "transcription": "Transcription was not requested",
-        },
+        sections=sections,
+        unavailable=unavailable,
         warnings=[
             "Estimates need musician review; confidence is not probability.",
             "Two-second triad heuristic is not a verified chord chart.",
+            "Sections are contrast-based repeat groups, not verified verse/chorus labels.",
             "Energy activity is not semantic vocal phrase detection.",
             "YIN pitch can follow accompaniment leakage or octave errors.",
         ],

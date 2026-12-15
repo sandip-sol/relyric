@@ -20,10 +20,13 @@ from .contracts import (
     now,
 )
 from .errors import ReLyricError
+from .evaluation import residual_vocals
 from .ingest import decode, validate_file
 from .providers import DemucsResearch, LocalWhisper, SuppliedStems, package_version
 from .rights import require_processing
 from .storage import artifact, atomic_json, config_hash, preserve, project_dir, safe_path, sha256
+
+MAX_LYRICS_BYTES = 256 * 1024
 
 
 def analyze(
@@ -38,6 +41,7 @@ def analyze(
     whisper_checkpoint: Path | None = None,
     transcript: Path | None = None,
     language: str | None = None,
+    lyrics: Path | None = None,
     emit=lambda event: None,
 ) -> ProjectManifest:
     if (instrumental is None) != (vocals is None):
@@ -57,6 +61,8 @@ def analyze(
     require_processing(rights, list(hashes.values()))
     if not instrumental and "separation" not in rights.allowed_modifications:
         raise ReLyricError("RIGHTS_REQUIRED", "Rights must allow separation")
+    if lyrics:
+        check_lyrics(lyrics)
     options = {
         **settings.model_dump(mode="json", exclude={"workspace"}),
         "sources": hashes,
@@ -66,6 +72,7 @@ def analyze(
         if whisper_checkpoint and whisper_checkpoint.is_file()
         else None,
         "transcript": sha256(transcript) if transcript else None,
+        "lyrics": sha256(lyrics) if lyrics else None,
         "language": language,
         "scientific_use": scientific_use,
         "engine": __version__,
@@ -88,10 +95,30 @@ def analyze(
                 checkpoint,
                 whisper_checkpoint,
                 transcript,
+                lyrics,
                 emit,
             )
     except Timeout as exc:
         raise ReLyricError("PROJECT_BUSY", "Another process is using this project") from exc
+
+
+def fit_segments(segments: list[dict], duration: float) -> tuple[list[dict], int]:
+    """Whisper pads its window, so its final timestamps can overrun the real recording."""
+    fitted = [{**s, "end": min(s["end"], duration)} for s in segments if s["start"] < duration]
+    return fitted, sum(s["end"] > duration for s in segments)
+
+
+def check_lyrics(path: Path):
+    """Supplied lyrics are stored as data only; they are never executed or interpreted."""
+    with path.open("rb") as handle:
+        raw = handle.read(MAX_LYRICS_BYTES + 1)
+    if len(raw) > MAX_LYRICS_BYTES:
+        raise ReLyricError("SIZE_LIMIT", "Supplied lyrics exceed 256 KiB")
+    try:
+        if not raw.decode("utf-8").strip():
+            raise ReLyricError("INVALID_LYRICS", "Supplied lyrics are blank")
+    except UnicodeDecodeError as exc:
+        raise ReLyricError("INVALID_LYRICS", "Supplied lyrics must be UTF-8 text") from exc
 
 
 def _run(
@@ -105,6 +132,7 @@ def _run(
     checkpoint,
     whisper_checkpoint,
     transcript,
+    lyrics,
     emit,
 ):
     manifest_path = safe_path(root, "manifest.json")
@@ -225,6 +253,10 @@ def _run(
                 else:
                     os.replace(Path(temp) / f"{name}.wav", destination)
                 manifest.artifacts[name] = artifact(root, destination, "separation")
+        report["residual_vocals"] = residual_vocals(
+            safe_path(root, "stems/instrumental.wav"), safe_path(root, "stems/vocals.wav")
+        )
+        report["residual_reason"] = report["residual_vocals"]["reason"]
         manifest.provenance["separation"] = report
 
     def analysis():
@@ -254,12 +286,20 @@ def _run(
                 report = LocalWhisper(whisper_checkpoint).transcribe(
                     safe_path(root, "stems/vocals.wav"), Path(temp), settings, options["language"]
                 )
-            result.transcription = [
-                TranscriptionSegment.model_validate(s) for s in report.pop("segments")
-            ]
+            segments, adjusted = fit_segments(report.pop("segments"), result.duration)
+            result.transcription = [TranscriptionSegment.model_validate(s) for s in segments]
+            if adjusted:
+                report["warnings"].append(
+                    f"{adjusted} ASR segment(s) ran past the recording and were trimmed or dropped"
+                )
             result.unavailable.pop("transcription", None)
             result.warnings.extend(report["warnings"])
             manifest.provenance["transcription"] = report
+        if lyrics:
+            target = safe_path(root, "lyrics/supplied.txt")
+            preserve(lyrics, target, options["lyrics"])
+            manifest.artifacts["supplied_lyrics"] = artifact(root, target, "transcription")
+            result.warnings.append("Supplied lyrics are untimed reference text, not a transcript")
         result = MusicAnalysis.model_validate(result.model_dump())
         target = safe_path(root, "analysis/analysis.json")
         atomic_json(target, result.model_dump(mode="json"))

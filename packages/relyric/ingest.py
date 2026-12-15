@@ -10,6 +10,7 @@ import soundfile as sf
 
 from .config import Settings
 from .errors import ReLyricError
+from .storage import write_audio
 
 
 def run(args: list[str], timeout: int) -> subprocess.CompletedProcess:
@@ -157,7 +158,7 @@ def align_stem(path: Path, frames: int, channels: int, sample_rate: int) -> dict
         )
     if difference:
         audio = audio[:frames] if difference > 0 else np.pad(audio, ((0, -difference), (0, 0)))
-        sf.write(path, audio, sr, subtype="FLOAT")
+        write_audio(path, audio, sr)
     return {
         **inspect_audio(path, allow_silent=True),
         "trimmed_samples": max(0, difference),

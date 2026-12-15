@@ -1,13 +1,16 @@
 import json
+import os
+import time
 from pathlib import Path
 
 import pytest
+import soundfile as sf
 from relyric.cli import main
 from relyric.contracts import MusicAnalysis
 from relyric.errors import ReLyricError
 from relyric.pipeline import analyze, delete_project, read_project
 from relyric.providers import DemucsResearch, SuppliedStems
-from relyric.storage import sha256
+from relyric.storage import sha256, write_audio
 
 
 def invoke(fixture_audio, settings, project_id="test", **kwargs):
@@ -64,6 +67,47 @@ def test_retry_failed_stage(fixture_audio, settings, monkeypatch):
     assert succeeded.stages["separation"].attempt == 2
 
 
+def test_generated_audio_is_reproducible(tmp_path):
+    # libsndfile headers embed wall-clock seconds, so move the clock between runs.
+    from relyric.fixtures import make_fixture
+
+    first = make_fixture(tmp_path / "a", duration=2)
+    time.sleep(1.1)
+    second = make_fixture(tmp_path / "b", duration=2)
+    for name in ("original", "instrumental", "vocals"):
+        assert sha256(Path(first[name])) == sha256(Path(second[name]))
+
+
+def test_half_published_separation_resumes(fixture_audio, settings, monkeypatch):
+    class Separator:
+        """Test-only provider that writes stems the way the model worker does."""
+
+        def separate(self, working, output, info, settings):
+            for name in ("instrumental", "vocals"):
+                audio, rate = sf.read(working, always_2d=True)
+                write_audio(output / f"{name}.wav", audio * 0.5, rate)
+            return {"provider": "test-only", "estimated": True}
+
+    def run():
+        return analyze(fixture_audio["original"], "half", fixture_audio["rights"], settings)
+
+    monkeypatch.setattr("relyric.pipeline.DemucsResearch", lambda *args: Separator())
+    real = os.replace
+
+    def interrupt(source, destination):
+        if Path(destination).name == "vocals.wav":
+            raise KeyboardInterrupt()
+        real(source, destination)
+
+    with monkeypatch.context() as patch:
+        patch.setattr("relyric.pipeline.os.replace", interrupt)
+        with pytest.raises(KeyboardInterrupt):
+            run()
+    assert (settings.workspace / "projects/half/stems/instrumental.wav").is_file()
+    time.sleep(1.1)
+    assert run().stages["separation"].attempt == 2
+
+
 def test_cancelled_stage(fixture_audio, settings, monkeypatch):
     def cancel(*args, **kwargs):
         raise KeyboardInterrupt()
@@ -101,6 +145,28 @@ def test_corrected_transcript(fixture_audio, settings, tmp_path):
     data = json.loads((settings.workspace / "projects/test/analysis/analysis.json").read_text())
     assert data["transcription"][0]["human_corrected"] is True
     assert "transcription" not in data["unavailable"]
+
+
+def test_asr_timestamps_past_the_end_are_trimmed(fixture_audio, settings, tmp_path, monkeypatch):
+    def transcribe(*args):
+        times = [(0, 6.5), (6.5, 9.0), (9.0, 12.0)]  # The recording lasts eight seconds.
+        segments = [
+            {"id": f"s{i}", "start": a, "end": b, "text": "x"} for i, (a, b) in enumerate(times)
+        ]
+        return {"provider": "test-only", "segments": segments, "warnings": []}
+
+    monkeypatch.setattr("relyric.pipeline.LocalWhisper.transcribe", transcribe)
+    result = invoke(fixture_audio, settings, whisper_checkpoint=tmp_path / "unused.pt")
+    data = json.loads((settings.workspace / "projects/test/analysis/analysis.json").read_text())
+    assert [(s["start"], s["end"]) for s in data["transcription"]] == [(0, 6.5), (6.5, 8)]
+    assert "2 ASR segment(s)" in result.provenance["transcription"]["warnings"][0]
+    # User-supplied timing is a claim about the recording and is still rejected.
+    transcript = tmp_path / "late.json"
+    transcript.write_text(
+        json.dumps([{"id": "a", "start": 7, "end": 9, "text": "x", "human_corrected": True}])
+    )
+    with pytest.raises(ValueError):
+        invoke(fixture_audio, settings, project_id="late", transcript=transcript)
 
 
 def test_model_license_and_availability(fixture_audio, settings, tmp_path):

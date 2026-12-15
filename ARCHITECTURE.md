@@ -3,7 +3,8 @@
 ## Implemented: local Phase 1 engine
 
 `relyric.cli` → rights check → ingest → supplied stems / scientific Demucs
-→ musical DSP → optional local Whisper or imported transcript → JSON artifacts.
+→ musical DSP → optional local Whisper or imported transcript → JSON artifacts
+→ optional human review → benchmark.
 
 The CLI calls the same Python service entry point (`relyric.pipeline.analyze`) that a
 future worker can call. Pydantic contracts live in `packages/relyric/contracts.py`.
@@ -16,9 +17,10 @@ All project artifacts are under `workspace/projects/<id>/`:
 | --- | --- |
 | source | Original source bytes, supplied stem source bytes, float32 working WAV |
 | stems | Aligned working instrumental/vocals; immutable once published |
-| analysis | DSP result and final combined analysis/transcription |
+| analysis | DSP result, combined analysis/transcription, versioned reviews and benchmarks |
 | jobs | One immutable identity per attempt, atomically updated state |
-| lyrics, melody, vocals, mixes | Reserved artifact locations, no generated claims |
+| lyrics | Optional supplied lyrics text, unchanged |
+| melody, vocals, mixes | Reserved artifact locations, no generated claims |
 
 The manifest references every completed artifact by relative path, byte count and
 SHA-256. Source copies are verified while copying. Supplied instrumental bytes remain
@@ -50,9 +52,20 @@ automatic daemon recovery/heartbeat until the durable Phase 6 queue exists.
 Librosa beat tracking, Krumhansl major/minor chroma correlation, coarse triad matches,
 energy activity windows and monophonic YIN pitch provide reference information.
 Confidence fields are documented heuristics, not calibrated correctness probabilities.
-No verified downbeat or structural section estimator is enabled. Unknown values have
-reasons. Modal/raga music may not fit these tonal hypotheses. ASR is unreviewed until
+Sections compare harmony and timbre on each side of a candidate boundary and get neutral
+repeat labels; none are reported when the change is weak. No downbeat estimator is enabled.
+Unknown values have reasons. Modal/raga music may not fit these tonal hypotheses. ASR is unreviewed until
 explicitly corrected by a user; user transcript text is never executed.
+
+## Review and measurement
+
+`relyric.review` stores each human review by content hash, bound to the exact input and
+analysis it describes. The raw analysis is never edited. `relyric.evaluation` holds the
+scoring functions and the residual-vocal estimate, which compares the stems with each
+other because true leakage needs clean references. Synthetic references cannot be recorded
+as real singing, and supplied stems cannot be scored as a separation result.
+
+Generated WAV files omit timestamps so identical audio always has an identical hash.
 
 ## Planned extension boundaries
 

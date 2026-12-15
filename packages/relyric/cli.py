@@ -52,6 +52,9 @@ def doctor(settings: Settings) -> dict:
             "dsp_analysis": True,
             "demucs": "Local checkpoint + scientific-use declaration required",
             "transcription": "Manual JSON or optional local Whisper",
+            "sections": "Contrast heuristic; neutral labels, musician review required",
+            "downbeats": "Manual review only; no verified estimator",
+            "human_review_and_benchmark": True,
             "lyrics_generation": False,
             "singing": False,
             "web_studio": False,
@@ -86,6 +89,21 @@ def parser():
         "--transcript", type=Path, help="JSON array of timestamped corrected segments"
     )
     analyze.add_argument("--language", help="Language hint, e.g. en; no automatic language claim")
+    analyze.add_argument("--lyrics", type=Path, help="Optional untimed UTF-8 lyrics text")
+    template = commands.add_parser("review-template", help="Write a human annotation draft")
+    template.add_argument("project_id")
+    review = commands.add_parser("review-import", help="Import reviewed annotations")
+    review.add_argument("project_id")
+    review.add_argument(
+        "--annotations",
+        default="analysis/review-draft.json",
+        help="Project-relative JSON path (default: %(default)s)",
+    )
+    bench = commands.add_parser("benchmark", help="Score estimates against reviewed references")
+    bench.add_argument("project_id")
+    bench.add_argument("--reference-vocals", type=Path, help="Independent clean vocal recording")
+    bench.add_argument("--reference-instrumental", type=Path)
+    bench.add_argument("--reference-rights", type=Path)
     status = commands.add_parser("status", help="Show persisted project/job state")
     status.add_argument("project_id")
     delete = commands.add_parser("delete", help="Delete a local project's private artifacts")
@@ -122,6 +140,7 @@ def main(argv=None):
                 args.whisper_checkpoint,
                 args.transcript,
                 args.language,
+                args.lyrics,
                 emit=lambda event: print(json.dumps(event), file=sys.stderr),
             )
             output(
@@ -134,6 +153,26 @@ def main(argv=None):
                     "analysis": result.artifacts["analysis"].storage_key,
                     "notice": "Processing success is not musical-quality or release approval",
                 }
+            )
+        elif args.command == "review-template":
+            from .review import make_review_template
+
+            output(make_review_template(settings, args.project_id))
+        elif args.command == "review-import":
+            from .review import import_review
+
+            output(import_review(settings, args.project_id, args.annotations))
+        elif args.command == "benchmark":
+            from .review import benchmark
+
+            output(
+                benchmark(
+                    settings,
+                    args.project_id,
+                    args.reference_vocals,
+                    args.reference_instrumental,
+                    args.reference_rights,
+                )
             )
         elif args.command == "status":
             from .pipeline import read_project

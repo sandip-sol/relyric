@@ -8,7 +8,7 @@ not legal counsel. No model output is evidence of commercial clearance or singin
 | Supplied stems | Caller must authorise recording/composition/stems | adapter 1; source hashes in manifest | Preserves supplied studio source bytes. No AI separation claim. |
 | Demucs | MIT code; official maintainer restricts pretrained weights to scientific purposes | package 4.0.1; htdemucs `955717e8-8726e21a.th` | Real local CPU separation tested. Explicit `--scientific-use`; no commercial clearance. |
 | Whisper | MIT code **and** weights per upstream README | package 20250625; `tiny.en.pt` | Local English ASR. Singing accuracy unverified; corrections required. |
-| Librosa DSP | ISC library; no learned checkpoint used | librosa 0.11.0, NumPy 2.2.6, SciPy 1.15.3 | Beats, major/minor hypothesis, coarse triads, energy phrases, YIN contour. No singing or voice model. |
+| Librosa DSP | ISC library; no learned checkpoint used | librosa 0.11.0, NumPy 2.2.6, SciPy 1.15.3 | Beats, major/minor hypothesis, coarse triads, contrast sections, energy phrases, YIN contour. No singing or voice model. |
 | LLM, singing, Basic Pitch, BS-RoFormer | Not selected/verified | none | Unavailable; not installed or represented as working features. |
 
 ## Demucs evidence
@@ -33,8 +33,8 @@ Audio input is converted internally to the model's stereo 44.1 kHz rate. Mono ou
 are explicitly downmixed back; original working duration/channels are restored. Float
 stems retain model levels without silent normalization. CPU uses two threads, seven-second
 segments, zero random shifts, one job. CUDA device selection exists but is untested.
-Observed resource use and timings are in STATUS.md. No language-specific separation
-quality guarantee or residual-vocal score is available without annotated references.
+Observed resource use, timings and scores on three controlled mixes are in STATUS.md.
+There is no language-specific separation quality guarantee.
 
 ## Whisper evidence
 
@@ -48,7 +48,8 @@ The worker verifies official hashes before loading. This integration does not us
 remote inference. Multilingual Whisper models exist upstream, but only English tiny
 is selected for this validation; no Hindi/Punjabi/Bhojpuri product capability is claimed.
 ASR is trained for speech, can hallucinate over music, and does not validate pronunciation
-or lyric rights. No provider fees; local CPU/storage cost is operator-managed.
+or lyric rights. Word error rate was 22–67% on three sung English test mixes. Whisper's
+temperature retry is enabled with a fixed seed to stop repetition loops. No provider fees; local CPU/storage cost is operator-managed.
 
 ## Optional scientific model setup (Linux CPU)
 
@@ -57,7 +58,7 @@ or lyric rights. No provider fees; local CPU/storage cost is operator-managed.
   --index-url https://download.pytorch.org/whl/cpu
 .venv/bin/python -m pip install -r requirements-models.lock
 .venv/bin/python scripts/fetch_validation.py --fixture --demucs-research --whisper
-.venv/bin/relyric analyze workspace/fixtures/fishin/clip.wav --project-id fishin-validation \
+.venv/bin/relyric analyze workspace/fixtures/fishin/clip.wav --project-id fishin-phase1 \
   --rights-manifest workspace/fixtures/fishin/rights.json \
   --checkpoint workspace/models/955717e8-8726e21a.th --scientific-use \
   --whisper-checkpoint workspace/models/tiny.en.pt --language en
